@@ -1,0 +1,153 @@
+/* 基础背景设置 */
+body {
+  background-image: url('../image/background.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; 
+  
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+
+
+#bookshelf {
+  display: grid;
+
+  grid-template-rows: repeat(2, 250px);
+  grid-auto-flow: column;           
+  grid-auto-columns: minmax(60px, 1fr);
+
+  gap: 40px 10px;
+  width: 90%;
+  max-width: 1000px;
+  padding: 50px;
+
+  background: rgba(0, 0, 0, 0.2); 
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.5); 
+  border-bottom: 20px solid #3e2723; 
+
+  position: relative;
+  margin-top: 50px;
+}
+
+
+#bookshelf::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 10px;
+  background: #3e2723;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  
+  bottom: -50px; 
+  left: -20px;
+  
+  width: 400px;
+  height: 350px;
+  
+  background-image: url('../image/sofa.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom left;
+  
+  z-index: -1; 
+  
+  filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.4)); 
+  
+  /* opacity: 0.9; */
+}
+
+html::before {
+  content: "";
+  position: fixed;
+  bottom: -30px;
+  left: 380px;
+  width: 200px;
+  height: 650px;
+  background: url('../image/lamp.png') no-repeat bottom center / contain;
+  z-index: -1;
+  filter: drop-shadow(8px 5px 12px rgba(0,0,0,0.3));
+  pointer-events: none;
+}
+
+
+.book {
+    height: 220px;
+    margin: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+  }
+
+header h1 {
+  color: #f3e5f5;
+  margin: 20px 0;
+}
+
+
+.book {
+  height: 220px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  padding: 10px 5px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 2px 5px 5px 2px;
+  box-shadow: 3px 0 5px rgba(0,0,0,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.book:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+/* 详情浮窗（Modal）样式 */
+#book-detail {
+  display: none; /* 默认隐藏 */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  background: #fffef0; /* 纸张色 */
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 0 50px rgba(0,0,0,0.8);
+  z-index: 100;
+  color: #333;
+}
+
+/* 浮窗激活时的显示状态 */
+#book-detail.active {
+  display: block;
+}
+
+/* 退出键样式 */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #888;
+}
+
+.close-btn:hover {
+  color: #000;
+}
